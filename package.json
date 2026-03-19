@@ -1,0 +1,22 @@
+{
+  "name": "cosmic-weather-cli",
+  "version": "1.0.0",
+  "description": "A terminal dashboard combining NASA space data with Earth weather — asteroids, astronomy picture of the day, and local weather in one beautiful CLI",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "cosmic-weather": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts"
+  },
+  "keywords": ["cli", "nasa", "weather", "terminal", "dashboard", "asteroid", "space"],
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "tsx": "^4.19.0",
+    "@types/node": "^22.0.0"
+  }
+}
