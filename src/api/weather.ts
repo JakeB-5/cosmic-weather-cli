@@ -2,6 +2,7 @@ import type { WeatherData } from "../types.js";
 
 const OPEN_METEO_BASE = "https://api.open-meteo.com/v1";
 const GEOCODING_BASE = "https://geocoding-api.open-meteo.com/v1";
+const TIMEOUT = 10_000;
 
 // WMO Weather interpretation codes
 const WEATHER_CODES: Record<number, string> = {
@@ -57,7 +58,8 @@ interface GeoResult {
 
 export async function geocodeCity(city: string): Promise<GeoResult> {
   const res = await fetch(
-    `${GEOCODING_BASE}/search?name=${encodeURIComponent(city)}&count=1&language=en`
+    `${GEOCODING_BASE}/search?name=${encodeURIComponent(city)}&count=1&language=en`,
+    { signal: AbortSignal.timeout(TIMEOUT) }
   );
   if (!res.ok) throw new Error(`Geocoding API error: ${res.status}`);
   const data = await res.json();
@@ -77,7 +79,8 @@ export async function fetchWeather(
   locationName: string
 ): Promise<WeatherData> {
   const res = await fetch(
-    `${OPEN_METEO_BASE}/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,is_day`
+    `${OPEN_METEO_BASE}/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,is_day`,
+    { signal: AbortSignal.timeout(TIMEOUT) }
   );
   if (!res.ok) throw new Error(`Open-Meteo API error: ${res.status}`);
   const data = await res.json();

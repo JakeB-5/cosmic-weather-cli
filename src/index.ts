@@ -1,5 +1,3 @@
-#!/usr/bin/env node
-
 import { fetchAPOD, fetchNearEarthObjects } from "./api/nasa.js";
 import { fetchWeather, geocodeCity } from "./api/weather.js";
 import { renderDashboard } from "./render.js";

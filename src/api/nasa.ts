@@ -2,9 +2,12 @@ import type { APOD, NeoAsteroid } from "../types.js";
 
 const NASA_BASE = "https://api.nasa.gov";
 const API_KEY = process.env.NASA_API_KEY || "DEMO_KEY";
+const TIMEOUT = 10_000;
 
 export async function fetchAPOD(): Promise<APOD> {
-  const res = await fetch(`${NASA_BASE}/planetary/apod?api_key=${API_KEY}`);
+  const res = await fetch(`${NASA_BASE}/planetary/apod?api_key=${API_KEY}`, {
+    signal: AbortSignal.timeout(TIMEOUT),
+  });
   if (!res.ok) throw new Error(`NASA APOD API error: ${res.status}`);
   const data = await res.json();
   return {
@@ -21,7 +24,8 @@ export async function fetchAPOD(): Promise<APOD> {
 export async function fetchNearEarthObjects(): Promise<NeoAsteroid[]> {
   const today = new Date().toISOString().split("T")[0];
   const res = await fetch(
-    `${NASA_BASE}/neo/rest/v1/feed?start_date=${today}&end_date=${today}&api_key=${API_KEY}`
+    `${NASA_BASE}/neo/rest/v1/feed?start_date=${today}&end_date=${today}&api_key=${API_KEY}`,
+    { signal: AbortSignal.timeout(TIMEOUT) }
   );
   if (!res.ok) throw new Error(`NASA NEO API error: ${res.status}`);
   const data = await res.json();
